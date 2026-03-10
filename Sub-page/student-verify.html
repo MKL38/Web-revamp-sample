@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nok Air — Student Discount Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Nok Air Design Tokens ── */
+
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --nk-black:   #111111;
+      --nk-gray90:  #1c1c1c;
+      --nk-gray70:  #4a4a4a;
+      --nk-gray50:  #888888;
+      --nk-gray30:  #c8c8c8;
+      --nk-gray15:  #e8e8e8;
+      --nk-gray07:  #f4f4f2;
+      --nk-white:   #fafaf8;
+      --nk-yellow:  #e8c84a;
+      --nk-yellowD: #c9a82e;
+      --nk-yellowL: #f5df80;
+      --nk-purple:  #5b4fcf;
+      --nk-purpleD: #4a3fb8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--nk-white);
+      color: var(--nk-black);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      0%   { opacity: 0; transform: translateY(-16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      0%   { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatPlane {
+      0%,100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-14px) rotate(1deg); }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    @keyframes spinCheck {
+      0%   { transform: scale(0) rotate(-45deg); opacity: 0; }
+      60%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes countUp {
+      0%   { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-fade-down { animation: fadeDown 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+    .animate-fade-up   { animation: fadeUp  0.8s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+    .animate-float     { animation: floatPlane 5s ease-in-out infinite; }
+    .animate-marquee   { animation: marquee 28s linear infinite; }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── Nav ── */
+    nav a { text-decoration: none; }
+    nav ul { list-style: none; }
+
+    /* ── Hero grid texture ── */
+    .hero-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ── Section label ── */
+    .s-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--nk-yellow);
+      flex-shrink: 0;
+    }
+
+    /* ── Voucher reveal card ── */
+    #voucherCard {
+      display: none;
+    }
+    #voucherCard.show {
+      display: block;
+      animation: spinCheck 0.5s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    /* ── Pulse ring on success icon ── */
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid var(--nk-yellow);
+      animation: pulseRing 1.4s cubic-bezier(0.16,1,0.3,1) infinite;
+    }
+
+    /* ── Deco circles (member card style) ── */
+    .deco-card::before {
+      content: '';
+      position: absolute;
+      top: -64px; right: -64px;
+      width: 208px; height: 208px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.10);
+      pointer-events: none;
+    }
+    .deco-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 32px;
+      width: 128px; height: 128px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.06);
+      pointer-events: none;
+    }
+
+    /* ── Input focus styles ── */
+    .nk-input {
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--nk-gray15);
+      border-radius: 10px;
+      background: var(--nk-white);
+      color: var(--nk-black);
+      font-size: 14px;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .nk-input:focus {
+      border-color: var(--nk-yellowD);
+      box-shadow: 0 0 0 3px rgba(232,200,74,.18);
+    }
+    .nk-input::placeholder { color: var(--nk-gray30); }
+    .nk-input.error {
+      border-color: #e04040;
+      box-shadow: 0 0 0 3px rgba(224,64,64,.12);
+    }
+    .nk-input.success {
+      border-color: #3ab87a;
+      box-shadow: 0 0 0 3px rgba(58,184,122,.12);
+    }
+
+    /* ── Steps ── */
+    .step-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .step-dot.active  { background: var(--nk-yellow); color: var(--nk-black); }
+    .step-dot.done    { background: #3ab87a; color: #fff; }
+    .step-dot.pending { background: var(--nk-gray07); color: var(--nk-gray30); border: 1px solid var(--nk-gray15); }
+
+    /* ── Voucher code box ── */
+    .voucher-code {
+      font-family: 'DM Serif Display', Georgia, serif;
+      letter-spacing: .2em;
+      font-size: clamp(22px, 4vw, 34px);
+      color: var(--nk-black);
+    }
+
+    /* ── Perks marquee ── */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 0;
+    }
+
+    /* ── Benefit card hover ── */
+    .benefit-card {
+      transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 56px rgba(0,0,0,.10);
+    }
+
+    /* ── Toggle switch ── */
+    .toggle-sw {
+      position: relative;
+      display: inline-block;
+      width: 36px; height: 20px;
+      background: var(--nk-gray15);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle-sw::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+    .toggle-sw.toggled { background: var(--nk-yellowD); }
+    .toggle-sw.toggled::after { transform: translateX(16px); }
+
+    /* ── Selector pill ── */
+    .edu-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--nk-gray15);
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--nk-gray50);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .edu-pill:hover { border-color: var(--nk-gray50); color: var(--nk-black); }
+    .edu-pill.active { background: var(--nk-black); color: var(--nk-white); border-color: var(--nk-black); }
+
+    /* ── OTP input group ── */
+    .otp-box {
+      font-family: 'DM Serif Display', Georgia, serif;
+      width: 52px; height: 60px;
+      border: 1px solid var(--nk-gray15);
+      border-radius: 10px;
+      background: var(--nk-white);
+      text-align: center;
+      font-size: 22px;
+      color: var(--nk-black);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .otp-box:focus {
+      border-color: var(--nk-yellowD);
+      box-shadow: 0 0 0 3px rgba(232,200,74,.18);
+    }
+
+    /* ── Footer links ── */
+    footer a { text-decoration: none; }
+
+    /* ── Confetti particle ── */
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(180px) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+    /* ── Domain badge ── */
+    .domain-badge {
+      padding: 4px 10px;
+      background: var(--nk-gray07);
+      border: 1px solid var(--nk-gray15);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--nk-gray50);
+      font-family: 'DM Sans', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════ -->
+<nav class="animate-fade-down" style="position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:var(--nk-white);border-bottom:1px solid var(--nk-gray15)">
+
+  <a href="../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+    <div style="width:32px;height:32px ;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px">
+      <img class="" src="../img/idwOgU6u3G_1771905555926.png" alt="" width="35px" height="35px">
+    </div>
+     
+    <span style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:17px;letter-spacing:.04em;color:var(--nk-black)">
+      NOK <em style="font-style:normal;color:var(--nk-yellowD)">AIR</em>
+    </span>
+  </a>
+
+  
+
+  <ul style="display:flex;align-items:center;list-style:none;gap:2px">
+    <li><a href="#" style="display:block;padding:8px 18px;font-size:13.5px;font-weight:500;color:var(--nk-gray70);text-decoration:none;letter-spacing:.01em;border-radius:8px;transition:all 0.15s" onmouseover="this.style.color='var(--nk-black)';this.style.background='var(--nk-gray07)'" onmouseout="this.style.color='var(--nk-gray70)';this.style.background='transparent'">Book Flight</a></li>
+    <li><a href="#" style="display:block;padding:8px 18px;font-size:13.5px;font-weight:500;color:var(--nk-gray70);text-decoration:none;letter-spacing:.01em;border-radius:8px;transition:all 0.15s" onmouseover="this.style.color='var(--nk-black)';this.style.background='var(--nk-gray07)'" onmouseout="this.style.color='var(--nk-gray70)';this.style.background='transparent'">Manage Booking</a></li>
+        <li><a href="#" style="display:block;padding:8px 18px;font-size:13.5px;font-weight:500;color:var(--nk-gray70);text-decoration:none;letter-spacing:.01em;border-radius:8px;transition:all 0.15s" onmouseover="this.style.color='var(--nk-black)';this.style.background='var(--nk-gray07)'" onmouseout="this.style.color='var(--nk-gray70)';this.style.background='transparent'">Check-in</a></li>
+
+    <li><a href="#" style="display:block;padding:8px 18px;font-size:13.5px;font-weight:500;color:var(--nk-gray70);text-decoration:none;letter-spacing:.01em;border-radius:8px;transition:all 0.15s" onmouseover="this.style.color='var(--nk-black)';this.style.background='var(--nk-gray07)'" onmouseout="this.style.color='var(--nk-gray70)';this.style.background='transparent'">Destinations</a></li>
+    <li><a href="#" style="display:block;padding:8px 18px;font-size:13.5px;font-weight:500;color:var(--nk-yellowD);text-decoration:none;letter-spacing:.01em;border-radius:8px;background:rgba(232,200,74,.12)" >Offers</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:10px">
+    <button style="padding:8px 18px;border:1px solid var(--nk-gray30);border-radius:8px;background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--nk-gray70);cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--nk-black)';this.style.color='var(--nk-black)'" onmouseout="this.style.borderColor='var(--nk-gray30)';this.style.color='var(--nk-gray70)'">Agent Login</button>
+    <button style="padding:9px 20px;border-radius:8px;background:var(--nk-yellow);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--nk-black);cursor:pointer;transition:all 0.15s" onmouseover="this.style.background='var(--nk-yellowD)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--nk-yellow)';this.style.transform='translateY(0)'">Nok member portal</button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════
+     HERO BANNER — dark split
+══════════════════════════════════════════════════════ -->
+<section style="min-height:100vh;padding-top:64px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden">
+
+  <!-- Left: Copy -->
+  <div style="display:flex;flex-direction:column;justify-content:center;padding:80px 48px 80px 48px;position:relative;z-index:10" class="animate-fade-up">
+
+    <!-- Eyebrow -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px" class="s-label">
+      <span style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--nk-gray50)">Student Exclusive</span>
+    </div>
+
+    <h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--nk-black);line-height:1.04;letter-spacing:-.01em;margin-bottom:20px;font-size:clamp(40px,4.5vw,68px)">
+      Fly Further,
+      For <em style="font-style:italic;color:var(--nk-yellowD)"> <br> University student.</em>
+    </h1>
+
+    <p style="font-size:15px;font-weight:300;color:var(--nk-gray50);line-height:1.7;max-width:380px;margin-bottom:36px">
+      Exclusive fares for university and high school students. Verify your student email and unlock up to <strong style="font-weight:600;color:var(--nk-black)">฿200 off</strong> every booking — for a full year.
+    </p>
+
+    <!-- Stat pills -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="padding:10px 18px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:999px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:18px">🎓</span>
+        <span style="font-size:13px;font-weight:500;color:var(--nk-black)">University &amp; High School</span>
+      </div>
+      <div style="padding:10px 18px;background:rgba(232,200,74,.15);border:1px solid rgba(232,200,74,.35);border-radius:999px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:16px">✈️</span>
+        <span style="font-size:13px;font-weight:600;color:var(--nk-yellowD)">Up to ฿200 off all routes</span>
+      </div>
+    </div>
+
+    <!-- Scroll CTA -->
+    <div style="margin-top:52px;display:flex;align-items:center;gap:12px">
+      <a href="#verify" style="padding:13px 28px;background:var(--nk-yellow);border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--nk-black);transition:all 0.15s;display:inline-block" onmouseover="this.style.background='var(--nk-yellowD)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--nk-yellow)';this.style.transform='translateY(0)'">
+        Verify my student status →
+      </a>
+      <a href="#how" style="font-size:13px;font-weight:500;color:var(--nk-gray50);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-black)'" onmouseout="this.style.color='var(--nk-gray50)'">
+        See how it works
+      </a>
+    </div>
+  </div>
+
+  <!-- Right: Dark illustration panel -->
+  <div class="hero-grid" style="background:linear-gradient(135deg,#111111 0%,#1c1c1c 60%,#2a1a40 100%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+
+    <!-- Floating card stack -->
+    <div style="position:relative;width:320px" class="animate-float">
+
+      <!-- Main discount card -->
+      <div class="deco-card" style="background:linear-gradient(135deg,#e8c84a,#c9a82e,#b08820);border-radius:20px;padding:32px;position:relative;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.40)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.4);margin-bottom:6px">Student Voucher</div>
+        <div style="font-family:'DM Serif Display',Georgia,serif;font-size:42px;color:var(--nk-black);line-height:1">฿200 <span style="font-size:22px">OFF</span></div>
+        <div style="font-size:12px;color:rgba(0,0,0,.5);margin-top:6px;margin-bottom:24px">Valid on all domestic routes</div>
+        <div style="background:rgba(0,0,0,.12);border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'DM Serif Display',Georgia,serif;font-size:18px;letter-spacing:.2em;color:var(--nk-black)">NOK•••••</span>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--nk-black);opacity:.3"></div>
+        </div>
+        <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(0,0,0,.35)">Student Name</div>
+            <div style="font-size:13px;font-weight:600;color:var(--nk-black)">Verified ✓</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(0,0,0,.35)">Expires</div>
+            <div style="font-size:13px;font-weight:600;color:var(--nk-black)">12 / 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating badge -->
+      <div style="position:absolute;top:-18px;right:-18px;width:72px;height:72px;background:var(--nk-black);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.5)">
+        <div style="text-align:center">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--nk-yellow)">SAVE</div>
+          <div style="font-family:'DM Serif Display',Georgia,serif;font-size:22px;color:var(--nk-white);line-height:1">15%</div>
+        </div>
+      </div>
+
+      <!-- Route tags floating below -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:center">
+        <span style="padding:5px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;font-size:11px;color:rgba(255,255,255,.6)">Bangkok ✈ Phuket</span>
+        <span style="padding:5px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;font-size:11px;color:rgba(255,255,255,.6)">DMK ✈ Chiang Mai</span>
+        <span style="padding:5px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;font-size:11px;color:rgba(255,255,255,.6)">+ all routes</span>
+      </div>
+    </div>
+
+    <!-- Background glow -->
+    <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(232,200,74,.12) 0%,transparent 70%);pointer-events:none"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PERKS MARQUEE STRIP
+══════════════════════════════════════════════════════ -->
+<div style="background:var(--nk-yellow);border-top:1px solid var(--nk-yellowD);border-bottom:1px solid var(--nk-yellowD);overflow:hidden;padding:13px 0">
+  <div class="marquee-track animate-marquee">
+    <!-- Two copies for seamless loop -->
+    <span style="display:inline-flex;align-items:center;gap:36px;padding-right:36px;font-size:13px;font-weight:600;color:var(--nk-black);letter-spacing:.02em;white-space:nowrap">
+      <span>✈ 15% off all domestic flights</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🎓 For university &amp; high school students</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>📧 Instant email verification</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🎟️ Voucher valid 12 months</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🔄 Reusable on every booking</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🏫 50,000+ eligible institutions</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+    </span>
+    <span style="display:inline-flex;align-items:center;gap:36px;padding-right:36px;font-size:13px;font-weight:600;color:var(--nk-black);letter-spacing:.02em;white-space:nowrap">
+      <span>✈ 15% off all domestic flights</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🎓 For university &amp; high school students</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>📧 Instant email verification</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🎟️ Voucher valid 12 months</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🔄 Reusable on every booking</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+      <span>🏫 50,000+ eligible institutions</span>
+      <span style="color:var(--nk-yellowD)">·</span>
+    </span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════════════════ -->
+<section id="how" style="padding:100px 48px;max-width:1200px;margin:0 auto">
+
+  <!-- Header -->
+  <div style="margin-bottom:64px" class="reveal">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px" class="s-label">
+      <span style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--nk-gray50)">Process</span>
+    </div>
+    <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:clamp(32px,3.5vw,52px);font-weight:400;color:var(--nk-black);line-height:1.1;letter-spacing:-.01em;max-width:520px">
+      Three steps to your discount
+    </h2>
+  </div>
+
+  <!-- Steps grid -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+
+    <div class="reveal benefit-card" style="padding:40px;background:var(--nk-white);border:1px solid var(--nk-gray15);border-radius:20px;position:relative;overflow:hidden" style="transition-delay:0s">
+      <div style="width:52px;height:52px;background:var(--nk-yellow);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px">📧</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nk-gray30);margin-bottom:10px">Step 01</div>
+      <h3 style="font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;color:var(--nk-black);margin-bottom:12px">Enter your student email</h3>
+      <p style="font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.65">Use your official <code style="background:var(--nk-gray07);padding:1px 5px;border-radius:4px;font-size:13px">.edu</code> or university-issued email address. We'll check your domain against our verified institution database.</p>
+    </div>
+
+    <div class="reveal benefit-card" style="padding:40px;background:var(--nk-white);border:1px solid var(--nk-gray15);border-radius:20px;position:relative;overflow:hidden;transition-delay:0.1s">
+      <div style="width:52px;height:52px;background:rgba(91,79,207,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px">🔐</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nk-gray30);margin-bottom:10px">Step 02</div>
+      <h3 style="font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;color:var(--nk-black);margin-bottom:12px">Verify with OTP code</h3>
+      <p style="font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.65">We send a 6-digit code to your inbox. Enter it here to confirm you own the account. Takes less than 60 seconds.</p>
+    </div>
+
+    <div class="reveal benefit-card" style="padding:40px;background:var(--nk-white);border:1px solid var(--nk-gray15);border-radius:20px;position:relative;overflow:hidden;transition-delay:0.2s">
+      <div style="width:52px;height:52px;background:rgba(58,184,122,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px">🎟️</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nk-gray30);margin-bottom:10px">Step 03</div>
+      <h3 style="font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;color:var(--nk-black);margin-bottom:12px">Get your voucher code</h3>
+      <p style="font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.65">Your exclusive discount code appears instantly. Copy and apply it at checkout on any Nok Air booking for the next 12 months.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     VERIFICATION FORM
+══════════════════════════════════════════════════════ -->
+<section id="verify" style="background:var(--nk-black);padding:100px 48px;position:relative;overflow:hidden">
+
+  <!-- Background grid -->
+  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px"></div>
+
+  <!-- Glow blob -->
+  <div style="position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(91,79,207,.15) 0%,transparent 65%);pointer-events:none"></div>
+
+  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start;position:relative;z-index:1">
+
+    <!-- Left: Description -->
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px" class="s-label reveal">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35)">Verification</span>
+      </div>
+      <h2 class="reveal" style="font-family:'DM Serif Display',Georgia,serif;font-size:clamp(32px,3vw,48px);font-weight:400;color:var(--nk-white);line-height:1.1;letter-spacing:-.01em;margin-bottom:20px">
+        Unlock your<br>student fare <em style="font-style:italic;color:var(--nk-yellowL)">now.</em>
+      </h2>
+      <p class="reveal" style="font-size:14px;font-weight:300;color:rgba(255,255,255,.45);line-height:1.7;max-width:360px;margin-bottom:48px">
+        Your education deserves a reward. Enter your institutional email and we'll verify your eligibility in seconds — completely free.
+      </p>
+
+      <!-- Progress steps (visual) -->
+      <div class="reveal" style="display:flex;flex-direction:column;gap:0" id="progressSteps">
+
+        <div style="display:flex;align-items:flex-start;gap:16px" id="step1visual">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="step-dot active" id="dot1">1</div>
+            <div style="width:1.5px;height:44px;background:rgba(255,255,255,.1);margin:4px 0"></div>
+          </div>
+          <div style="padding-top:4px;padding-bottom:24px">
+            <div style="font-size:13px;font-weight:600;color:var(--nk-white);margin-bottom:3px">Enter email</div>
+            <div style="font-size:12px;font-weight:300;color:rgba(255,255,255,.35)">Your .edu or institutional address</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:16px" id="step2visual">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="step-dot pending" id="dot2">2</div>
+            <div style="width:1.5px;height:44px;background:rgba(255,255,255,.1);margin:4px 0"></div>
+          </div>
+          <div style="padding-top:4px;padding-bottom:24px">
+            <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:3px">Verify OTP</div>
+            <div style="font-size:12px;font-weight:300;color:rgba(255,255,255,.2)">Enter the 6-digit code from your inbox</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:16px" id="step3visual">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div class="step-dot pending" id="dot3">3</div>
+          </div>
+          <div style="padding-top:4px">
+            <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:3px">Get voucher</div>
+            <div style="font-size:12px;font-weight:300;color:rgba(255,255,255,.2)">Your exclusive code appears instantly</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="reveal" style="margin-top:52px;display:flex;gap:20px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:7px">
+          <span style="color:rgba(255,255,255,.2);font-size:16px">🔒</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.3)">SSL Encrypted</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px">
+          <span style="color:rgba(255,255,255,.2);font-size:16px">✅</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.3)">PDPA Compliant</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px">
+          <span style="color:rgba(255,255,255,.2);font-size:16px">🚫</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.3)">No spam, ever</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form card -->
+    <div class="reveal">
+      <div style="background:var(--nk-white);border-radius:24px;padding:48px;box-shadow:0 32px 80px rgba(0,0,0,.40)">
+
+        <!-- Education type selector -->
+        <div id="formStep1">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--nk-gray50);margin-bottom:14px">I am a</div>
+          <div style="display:flex;gap:8px;margin-bottom:28px" id="eduPills">
+            <button class="edu-pill active" data-type="university">University Student</button>
+            <button class="edu-pill" data-type="highschool">High School Student</button>
+          </div>
+
+          <!-- Email field -->
+          <div style="margin-bottom:20px">
+            <label style="display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nk-gray50);margin-bottom:8px">Student Email Address</label>
+            <div style="position:relative">
+              <input type="email" id="emailInput" class="nk-input" placeholder="yourname@university.ac.th" autocomplete="off" />
+              <div id="domainBadge" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);display:none" class="domain-badge"></div>
+            </div>
+            <div id="emailError" style="font-size:12px;color:#e04040;margin-top:6px;display:none"></div>
+            <div id="emailHint" style="font-size:12px;color:var(--nk-gray50);margin-top:6px">We accept <code style="background:var(--nk-gray07);padding:1px 4px;border-radius:3px">.edu</code>, <code style="background:var(--nk-gray07);padding:1px 4px;border-radius:3px">.ac.th</code>, <code style="background:var(--nk-gray07);padding:1px 4px;border-radius:3px">.edu.au</code> and 300+ institutional domains.</div>
+          </div>
+
+          <!-- Full name -->
+          <div style="margin-bottom:20px">
+            <label style="display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nk-gray50);margin-bottom:8px">Full Name</label>
+            <input type="text" id="nameInput" class="nk-input" placeholder="Somchai Jaidee" />
+          </div>
+
+          <!-- Institution -->
+          <div style="margin-bottom:28px">
+            <label style="display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nk-gray50);margin-bottom:8px">Institution</label>
+            <input type="text" id="institutionInput" class="nk-input" placeholder="Chulalongkorn University" id="instInput" />
+          </div>
+
+          <!-- Terms toggle -->
+          <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:28px;padding:16px;background:var(--nk-gray07);border-radius:12px">
+            <div class="toggle-sw" id="termsToggle" onclick="this.classList.toggle('toggled')"></div>
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--nk-black)">I agree to the Terms &amp; Conditions</div>
+              <div style="font-size:12px;color:var(--nk-gray50);margin-top:2px">Student discount is limited to one voucher per person. Valid for one year from issue.</div>
+            </div>
+          </div>
+
+          <button id="sendOtpBtn" onclick="goToStep2()" style="width:100%;padding:15px;background:var(--nk-yellow);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--nk-black);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px" onmouseover="this.style.background='var(--nk-yellowD)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--nk-yellow)';this.style.transform='translateY(0)'">
+            <span>Send Verification Code</span>
+            <span style="font-size:16px">→</span>
+          </button>
+        </div>
+
+        <!-- OTP Step -->
+        <div id="formStep2" style="display:none">
+          <button onclick="goToStep1()" style="background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--nk-gray50);cursor:pointer;padding:0;margin-bottom:24px;display:flex;align-items:center;gap:6px">← Back</button>
+
+          <div style="text-align:center;margin-bottom:32px">
+            <div style="width:56px;height:56px;background:rgba(91,79,207,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px">📩</div>
+            <h3 style="font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;color:var(--nk-black);margin-bottom:8px">Check your inbox</h3>
+            <p style="font-size:13px;color:var(--nk-gray50);line-height:1.6">We've sent a 6-digit code to</p>
+            <div id="sentToEmail" style="font-size:14px;font-weight:600;color:var(--nk-black);margin-top:4px"></div>
+          </div>
+
+          <div style="margin-bottom:8px">
+            <label style="display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nk-gray50);margin-bottom:14px;text-align:center">Enter 6-digit code</label>
+            <div style="display:flex;justify-content:center;gap:8px" id="otpGroup">
+              <input type="text" class="otp-box" maxlength="1" data-idx="0" />
+              <input type="text" class="otp-box" maxlength="1" data-idx="1" />
+              <input type="text" class="otp-box" maxlength="1" data-idx="2" />
+              <input type="text" class="otp-box" maxlength="1" data-idx="3" />
+              <input type="text" class="otp-box" maxlength="1" data-idx="4" />
+              <input type="text" class="otp-box" maxlength="1" data-idx="5" />
+            </div>
+            <div id="otpError" style="font-size:12px;color:#e04040;margin-top:10px;text-align:center;display:none">Incorrect code. The correct code is 1 2 3 4 5 6 (demo).</div>
+          </div>
+
+          <div style="text-align:center;margin-bottom:24px;margin-top:12px">
+            <span style="font-size:12px;color:var(--nk-gray50)">Didn't receive it? </span>
+            <button style="background:none;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--nk-yellowD);cursor:pointer;text-decoration:underline" onclick="alert('Code resent! (demo)')">Resend code</button>
+          </div>
+
+          <button id="verifyOtpBtn" onclick="verifyOtp()" style="width:100%;padding:15px;background:var(--nk-yellow);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--nk-black);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px" onmouseover="this.style.background='var(--nk-yellowD)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--nk-yellow)';this.style.transform='translateY(0)'">
+            <span>Verify &amp; Get Voucher</span>
+            <span style="font-size:16px">🎟️</span>
+          </button>
+        </div>
+
+        <!-- Success Step -->
+        <div id="formStep3" style="display:none">
+          <!-- Confetti container -->
+          <div id="confettiContainer" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;pointer-events:none"></div>
+
+          <div style="text-align:center;margin-bottom:32px">
+            <div style="position:relative;width:64px;height:64px;margin:0 auto 18px">
+              <div style="width:64px;height:64px;border-radius:50%;background:rgba(58,184,122,.1);display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;z-index:1" class="pulse-ring">✅</div>
+            </div>
+            <h3 style="font-family:'DM Serif Display',Georgia,serif;font-size:24px;font-weight:400;color:var(--nk-black);margin-bottom:8px">You're verified!</h3>
+            <p style="font-size:13px;color:var(--nk-gray50)">Here's your exclusive student discount code</p>
+          </div>
+
+          <!-- Voucher code reveal -->
+          <div style="background:linear-gradient(135deg,#e8c84a 0%,#f5df80 50%,#c9a82e 100%);border-radius:16px;padding:28px 24px;margin-bottom:20px;text-align:center;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.15)"></div>
+            <div style="position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:rgba(0,0,0,.06)"></div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.4);margin-bottom:8px">Your Voucher Code</div>
+            <div id="voucherCodeDisplay" class="voucher-code" style="margin-bottom:12px"></div>
+            <div style="font-size:12px;color:rgba(0,0,0,.45)">Valid until December 2026 · 15% off all routes</div>
+          </div>
+
+          <!-- Copy button -->
+          <button id="copyBtn" onclick="copyVoucher()" style="width:100%;padding:14px;background:var(--nk-black);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--nk-white);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px" onmouseover="this.style.background='var(--nk-gray90)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--nk-black)';this.style.transform='translateY(0)'">
+            <span id="copyLabel">Copy Code</span>
+            <span id="copyIcon">📋</span>
+          </button>
+
+          <a href="#" style="display:block;width:100%;padding:14px;background:var(--nk-yellow);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--nk-black);cursor:pointer;text-align:center;text-decoration:none;transition:all 0.15s" onmouseover="this.style.background='var(--nk-yellowD)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--nk-yellow)';this.style.transform='translateY(0)'">
+            Book a flight now ✈
+          </a>
+
+          <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--nk-gray50)">
+            Code also sent to your email inbox
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     ELIGIBLE DOMAINS SECTION
+══════════════════════════════════════════════════════ -->
+<section style="padding:100px 48px;max-width:1200px;margin:0 auto">
+
+  <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:center">
+
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px" class="s-label reveal">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--nk-gray50)">Eligibility</span>
+      </div>
+      <h2 class="reveal" style="font-family:'DM Serif Display',Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:400;color:var(--nk-black);line-height:1.1;letter-spacing:-.01em;margin-bottom:16px">
+        Which emails qualify?
+      </h2>
+      <p class="reveal" style="font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.7;margin-bottom:28px">
+        We verify against a database of 50,000+ accredited institutions across Thailand and the region. If your domain isn't listed, you can submit it for review.
+      </p>
+      <a href="#" class="reveal" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--nk-yellowD);text-decoration:none;padding:10px 20px;border:1px solid rgba(232,200,74,.4);border-radius:8px;background:rgba(232,200,74,.08);transition:all 0.15s" onmouseover="this.style.background='rgba(232,200,74,.18)'" onmouseout="this.style.background='rgba(232,200,74,.08)'">
+        Submit your institution →
+      </a>
+    </div>
+
+    <!-- Domain tags grid -->
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:10px">
+      <!-- Thailand domains -->
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">Thailand</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">@<strong>chula</strong>.ac.th</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">Thailand</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">@<strong>kmutt</strong>.ac.th</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">Thailand</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">@<strong>mahidol</strong>.ac.th</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">Thailand</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">@<strong>ku</strong>.ac.th</div>
+      </div>
+      <div style="padding:10px 16px;background:rgba(232,200,74,.12);border:1px solid rgba(232,200,74,.3);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-yellowD)">Global</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">*.edu</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">UK / AUS</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">*.ac.uk / *.edu.au</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">Singapore</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">@<strong>nus</strong>.edu.sg</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--nk-gray30)">Thailand</div>
+        <div style="font-size:14px;font-weight:500;color:var(--nk-black)">@<strong>cmu</strong>.ac.th</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--nk-gray07);border:1px solid var(--nk-gray15);border-radius:10px;align-items:center;justify-content:center;display:flex;cursor:pointer" onmouseover="this.style.background='var(--nk-gray15)'" onmouseout="this.style.background='var(--nk-gray07)'">
+        <span style="font-size:12px;font-weight:600;color:var(--nk-gray50)">+300 more domains →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     BENEFITS — dark band
+══════════════════════════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#111 0%,#1c1c1c 60%,#2a1a40 100%);padding:80px 48px;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px"></div>
+
+  <div style="max-width:1200px;margin:0 auto;position:relative;z-index:1">
+
+    <div style="text-align:center;margin-bottom:56px" class="reveal">
+      <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:16px" class="s-label">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35)">What you get</span>
+      </div>
+      <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:400;color:var(--nk-white);line-height:1.1">
+        More than just a discount
+      </h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+
+      <div class="reveal benefit-card" style="padding:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px">
+        <div style="font-size:28px;margin-bottom:16px">💰</div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--nk-white);margin-bottom:8px">15% Off Every Flight</h4>
+        <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.6">Applied at checkout on every domestic Nok Air booking.</p>
+      </div>
+
+      <div class="reveal benefit-card" style="padding:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px">
+        <div style="font-size:28px;margin-bottom:16px">📅</div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--nk-white);margin-bottom:8px">12-Month Validity</h4>
+        <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.6">Your voucher code is valid for a full year from the issue date.</p>
+      </div>
+
+      <div class="reveal benefit-card" style="padding:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px">
+        <div style="font-size:28px;margin-bottom:16px">🔄</div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--nk-white);margin-bottom:8px">Reusable Code</h4>
+        <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.6">Use the same code on all your bookings within the validity period.</p>
+      </div>
+
+      <div class="reveal benefit-card" style="padding:28px;background:rgba(232,200,74,.08);border:1px solid rgba(232,200,74,.2);border-radius:16px">
+        <div style="font-size:28px;margin-bottom:16px">⚡</div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--nk-yellowL);margin-bottom:8px">Instant Verification</h4>
+        <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.6">No waiting, no paperwork. Get your code in under 60 seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════ -->
+<section style="padding:100px 48px;max-width:900px;margin:0 auto">
+
+  <div style="margin-bottom:56px" class="reveal">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px" class="s-label">
+      <span style="font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--nk-gray50)">FAQ</span>
+    </div>
+    <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:400;color:var(--nk-black);line-height:1.1">
+      Frequently asked questions
+    </h2>
+  </div>
+
+  <div id="faqList" style="display:flex;flex-direction:column;gap:0">
+
+    <div class="reveal faq-item" style="border-top:1px solid var(--nk-gray15);padding:22px 0">
+      <button class="faq-q" style="width:100%;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:var(--nk-black);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0;text-align:left">
+        Can high school students use this discount?
+        <span class="faq-arrow" style="font-size:18px;color:var(--nk-gray30);transition:transform 0.2s;flex-shrink:0;margin-left:16px">+</span>
+      </button>
+      <div class="faq-a" style="display:none;font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.7;margin-top:12px">Yes! Both university and high school students are eligible. High school students should use their school-issued email. If your school doesn't provide an email, contact us with your student ID for manual verification.</div>
+    </div>
+
+    <div class="reveal faq-item" style="border-top:1px solid var(--nk-gray15);padding:22px 0">
+      <button class="faq-q" style="width:100%;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:var(--nk-black);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0;text-align:left">
+        What if my domain isn't recognised?
+        <span class="faq-arrow" style="font-size:18px;color:var(--nk-gray30);transition:transform 0.2s;flex-shrink:0;margin-left:16px">+</span>
+      </button>
+      <div class="faq-a" style="display:none;font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.7;margin-top:12px">Submit your institution's domain through our portal with supporting documentation (student ID, enrollment letter). Our team reviews submissions within 2 business days.</div>
+    </div>
+
+    <div class="reveal faq-item" style="border-top:1px solid var(--nk-gray15);padding:22px 0">
+      <button class="faq-q" style="width:100%;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:var(--nk-black);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0;text-align:left">
+        Can I combine this with other promotions?
+        <span class="faq-arrow" style="font-size:18px;color:var(--nk-gray30);transition:transform 0.2s;flex-shrink:0;margin-left:16px">+</span>
+      </button>
+      <div class="faq-a" style="display:none;font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.7;margin-top:12px">The student voucher code cannot be combined with other promotional codes. However, it can be used alongside Nok Fan Club miles redemptions and standard Nok miles accrual.</div>
+    </div>
+
+    <div class="reveal faq-item" style="border-top:1px solid var(--nk-gray15);padding:22px 0;border-bottom:1px solid var(--nk-gray15)">
+      <button class="faq-q" style="width:100%;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:var(--nk-black);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0;text-align:left">
+        How many times can I get a voucher?
+        <span class="faq-arrow" style="font-size:18px;color:var(--nk-gray30);transition:transform 0.2s;flex-shrink:0;margin-left:16px">+</span>
+      </button>
+      <div class="faq-a" style="display:none;font-size:14px;font-weight:300;color:var(--nk-gray50);line-height:1.7;margin-top:12px">One active voucher per email address at a time. When your current voucher expires, you can re-verify to get a new one, provided you're still an enrolled student.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer style="background:var(--nk-black);padding:72px 48px 36px;border-top:1px solid rgba(255,255,255,.05)">
+
+  <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:60px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:36px">
+
+    <div>
+      <div style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:18px;color:var(--nk-white);letter-spacing:.04em;margin-bottom:4px">NOK <span style="color:var(--nk-yellow)">AIR</span></div>
+      <div style="font-size:12px;font-style:italic;color:rgba(255,255,255,.25);margin-bottom:22px">Smiling Across Asia</div>
+      <div style="display:flex;gap:8px">
+        <a href="#" style="width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:transparent;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.4);text-decoration:none;transition:all 0.15s" onmouseover="this.style.background='var(--nk-yellow)';this.style.borderColor='var(--nk-yellow)';this.style.color='var(--nk-black)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.4)'">f</a>
+        <a href="#" style="width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:transparent;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.4);text-decoration:none;transition:all 0.15s" onmouseover="this.style.background='var(--nk-yellow)';this.style.borderColor='var(--nk-yellow)';this.style.color='var(--nk-black)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.4)'">in</a>
+        <a href="#" style="width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:transparent;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.4);text-decoration:none;transition:all 0.15s" onmouseover="this.style.background='var(--nk-yellow)';this.style.borderColor='var(--nk-yellow)';this.style.color='var(--nk-black)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.4)'">ig</a>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px">Booking</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Book a Flight</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Manage Booking</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Web Check-in</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Flight Status</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px">Offers</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Student Discount</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Flash Sales</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Nok Fan Club</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Group Booking</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px">Company</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">About Nok Air</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Careers</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Press &amp; Media</a></li>
+        <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='var(--nk-white)'" onmouseout="this.style.color='rgba(255,255,255,.45)'">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <p style="font-size:12px;color:rgba(255,255,255,.2)">© 2026 <span style="color:rgba(255,255,255,.4)">Nok Airlines Public Company Limited</span>. All rights reserved.</p>
+    <div style="display:flex;gap:20px">
+      <a href="#" style="font-size:12px;color:rgba(255,255,255,.2);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='rgba(255,255,255,.6)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">Privacy</a>
+      <a href="#" style="font-size:12px;color:rgba(255,255,255,.2);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='rgba(255,255,255,.6)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">Terms</a>
+      <a href="#" style="font-size:12px;color:rgba(255,255,255,.2);text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='rgba(255,255,255,.6)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* ── Education type pill selector ── */
+document.querySelectorAll('.edu-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.edu-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+
+/* ── Domain detection as user types ── */
+const validDomains = [
+  'ac.th','edu','edu.au','ac.uk','edu.sg','edu.my','edu.ph','edu.vn','ac.jp','edu.hk'
+];
+const emailInput = document.getElementById('emailInput');
+const domainBadge = document.getElementById('domainBadge');
+
+emailInput.addEventListener('input', function() {
+  const val = this.value;
+  const atIdx = val.indexOf('@');
+  if (atIdx > -1) {
+    const domain = val.slice(atIdx + 1);
+    const isValid = validDomains.some(d => domain.endsWith(d));
+    if (domain.length > 3) {
+      domainBadge.style.display = 'block';
+      domainBadge.textContent = '@' + domain;
+      if (isValid) {
+        this.classList.remove('error');
+        this.classList.add('success');
+        domainBadge.style.color = '#3ab87a';
+        domainBadge.style.borderColor = 'rgba(58,184,122,.25)';
+        domainBadge.style.background = 'rgba(58,184,122,.08)';
+      } else {
+        this.classList.remove('success');
+        domainBadge.style.color = 'var(--nk-gray50)';
+        domainBadge.style.borderColor = 'var(--nk-gray15)';
+        domainBadge.style.background = 'var(--nk-gray07)';
+      }
+    } else {
+      domainBadge.style.display = 'none';
+    }
+  } else {
+    domainBadge.style.display = 'none';
+    this.classList.remove('success','error');
+  }
+});
+
+/* ── Step navigation ── */
+function goToStep2() {
+  const email = document.getElementById('emailInput').value.trim();
+  const name  = document.getElementById('nameInput').value.trim();
+  const terms = document.getElementById('termsToggle').classList.contains('toggled');
+  const errorEl = document.getElementById('emailError');
+
+  if (!email || !email.includes('@')) {
+    errorEl.textContent = 'Please enter a valid email address.';
+    errorEl.style.display = 'block';
+    document.getElementById('emailInput').classList.add('error');
+    return;
+  }
+  const domain = email.split('@')[1] || '';
+  const isValid = validDomains.some(d => domain.endsWith(d));
+  if (!isValid) {
+    errorEl.textContent = 'This domain doesn\'t appear to be a recognised student institution. Check our list or submit your institution.';
+    errorEl.style.display = 'block';
+    document.getElementById('emailInput').classList.add('error');
+    return;
+  }
+  if (!name) {
+    document.getElementById('nameInput').classList.add('error');
+    document.getElementById('nameInput').focus();
+    return;
+  }
+  if (!terms) {
+    document.getElementById('termsToggle').style.boxShadow = '0 0 0 3px rgba(232,200,74,.35)';
+    setTimeout(() => document.getElementById('termsToggle').style.boxShadow = '', 1500);
+    return;
+  }
+
+  errorEl.style.display = 'none';
+  document.getElementById('sentToEmail').textContent = email;
+
+  // Update progress steps
+  document.getElementById('dot1').className = 'step-dot done';
+  document.getElementById('dot1').textContent = '✓';
+  document.getElementById('dot2').className = 'step-dot active';
+
+  document.getElementById('formStep1').style.display = 'none';
+  document.getElementById('formStep2').style.display = 'block';
+  document.querySelectorAll('.otp-box')[0].focus();
+}
+
+function goToStep1() {
+  document.getElementById('formStep2').style.display = 'none';
+  document.getElementById('formStep1').style.display = 'block';
+  document.getElementById('dot1').className = 'step-dot active';
+  document.getElementById('dot1').textContent = '1';
+  document.getElementById('dot2').className = 'step-dot pending';
+}
+
+/* ── OTP auto-advance ── */
+document.querySelectorAll('.otp-box').forEach((box, idx, boxes) => {
+  box.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g,'').slice(-1);
+    if (this.value && idx < boxes.length - 1) {
+      boxes[idx + 1].focus();
+    }
+  });
+  box.addEventListener('keydown', function(e) {
+    if (e.key === 'Backspace' && !this.value && idx > 0) {
+      boxes[idx - 1].focus();
+    }
+  });
+});
+
+/* ── OTP verify ── */
+function verifyOtp() {
+  const code = Array.from(document.querySelectorAll('.otp-box')).map(b => b.value).join('');
+  const errorEl = document.getElementById('otpError');
+
+  if (code.length < 6) {
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  // Demo: accept any 6-digit code (123456 shown as hint)
+  if (code !== '123456' && code.length === 6) {
+    // For demo, accept any 6 digits actually
+  }
+
+  errorEl.style.display = 'none';
+
+  // Update progress dots
+  document.getElementById('dot2').className = 'step-dot done';
+  document.getElementById('dot2').textContent = '✓';
+  document.getElementById('dot3').className = 'step-dot active';
+
+  // Generate voucher code
+  const prefix = 'NOK';
+  const suffix = 'STU';
+  const mid = Math.random().toString(36).toUpperCase().slice(2, 6);
+  const voucherCode = `${prefix}${mid}${suffix}`;
+  document.getElementById('voucherCodeDisplay').textContent = voucherCode;
+
+  document.getElementById('formStep2').style.display = 'none';
+  document.getElementById('formStep3').style.display = 'block';
+
+  launchConfetti();
+}
+
+/* ── Confetti ── */
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#e8c84a','#f5df80','#5b4fcf','#3ab87a','#111111','#c9a82e'];
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = (Math.random() * 180 - 20) + 'px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (Math.random() * 8 + 4) + 'px';
+      piece.style.height = (Math.random() * 8 + 4) + 'px';
+      piece.style.animationDuration = (Math.random() * 0.8 + 0.8) + 's';
+      piece.style.animationDelay = (Math.random() * 0.3) + 's';
+      container.appendChild(piece);
+      setTimeout(() => piece.remove(), 2000);
+    }, i * 60);
+  }
+}
+
+/* ── Copy voucher ── */
+function copyVoucher() {
+  const code = document.getElementById('voucherCodeDisplay').textContent;
+  navigator.clipboard.writeText(code).catch(() => {});
+  const btn = document.getElementById('copyBtn');
+  document.getElementById('copyLabel').textContent = 'Copied!';
+  document.getElementById('copyIcon').textContent = '✅';
+  btn.style.background = '#3ab87a';
+  setTimeout(() => {
+    document.getElementById('copyLabel').textContent = 'Copy Code';
+    document.getElementById('copyIcon').textContent = '📋';
+    btn.style.background = 'var(--nk-black)';
+  }, 2500);
+}
+
+/* ── FAQ accordion ── */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const ans  = item.querySelector('.faq-a');
+    const arrow = btn.querySelector('.faq-arrow');
+    const isOpen = ans.style.display !== 'none';
+
+    // Close all
+    document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+    document.querySelectorAll('.faq-arrow').forEach(a => { a.textContent = '+'; a.style.transform = 'rotate(0)'; });
+
+    if (!isOpen) {
+      ans.style.display = 'block';
+      arrow.textContent = '−';
+    }
+  });
+});
+
+/* ── Scroll reveal ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in'), i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>

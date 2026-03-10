@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nok Air — Smiling Across Asia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="output.css" />
+</head>
+<body class="font-body bg-nk-white text-nk-black overflow-x-hidden antialiased">
+
+<!-- ══════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════ -->
+<nav class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-12 bg-nk-white border-b border-nk-gray15 animate-fade-down">
+
+  <!-- Logo -->
+  <a href="#" class="flex items-center gap-2.5 no-underline">
+    <img class="w-8 h-8" src="./img/idwOgU6u3G_1771905555926.png" alt="">
+    <span class="font-body font-semibold text-[17px] tracking-[.04em] text-nk-black">
+      NOK <em class="not-italic text-nk-yellowD">AIR</em>
+    </span>
+  </a>
+
+  <!-- Nav links -->
+  <ul class="flex items-center list-none">
+    <li><a href="#" class="block px-[18px] py-2 text-[13.5px] font-medium text-nk-gray70 no-underline tracking-[.01em] rounded-md transition-all duration-150 hover:text-nk-black hover:bg-nk-gray07">Book Flight</a></li>
+    <li><a href="#" class="block px-[18px] py-2 text-[13.5px] font-medium text-nk-gray70 no-underline tracking-[.01em] rounded-md transition-all duration-150 hover:text-nk-black hover:bg-nk-gray07">Manage Booking</a></li>
+    <li><a href="#" class="block px-[18px] py-2 text-[13.5px] font-medium text-nk-gray70 no-underline tracking-[.01em] rounded-md transition-all duration-150 hover:text-nk-black hover:bg-nk-gray07">Check-in</a></li>
+    <li><a href="#" class="block px-[18px] py-2 text-[13.5px] font-medium text-nk-gray70 no-underline tracking-[.01em] rounded-md transition-all duration-150 hover:text-nk-black hover:bg-nk-gray07">Destinations</a></li>
+    <li><a href="#promotionSection" class="block px-[18px] py-2 text-[13.5px] font-medium text-nk-gray70 no-underline tracking-[.01em] rounded-md transition-all duration-150 hover:text-nk-black hover:bg-nk-gray07">Offers</a></li>
+  </ul>
+
+  <!-- Buttons -->
+  <div class="flex items-center gap-2.5">
+    <button class="px-[18px] py-2 border border-nk-gray30 rounded-lg bg-transparent font-body text-[13px] font-medium text-nk-gray70 cursor-pointer transition-all duration-150 hover:border-nk-black hover:text-nk-black hover:bg-nk-gray07">
+      Agent Login
+    </button>
+    <button class="px-5 py-[9px] rounded-lg bg-nk-yellow border-none font-body text-[13px] font-semibold text-nk-black cursor-pointer transition-all duration-150 hover:bg-nk-yellowD hover:-translate-y-px">
+      Nok Member Portal
+    </button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section class="min-h-screen pt-16 grid grid-cols-2 relative overflow-hidden">
+
+  <!-- LEFT: Headline + Widget -->
+  <div class="flex flex-col justify-center px-12 py-20 pr-14 relative z-10 animate-fade-up">
+
+    <!-- Eyebrow -->
+    <div class="flex items-center gap-2.5 mb-[22px]">
+      <span class="w-8 flex-shrink-0 bg-nk-yellow" style="height:1.5px"></span>
+      <span class="text-[11px] font-semibold tracking-[.15em] uppercase text-nk-gray50">Thailand's Low-Cost Airline</span>
+    </div>
+
+    <!-- H1 -->
+    <h1 class="font-display font-normal text-nk-black leading-[1.04] tracking-[-0.01em] mb-5" style="font-size:clamp(42px,4.5vw,72px)">
+      We
+      Fly <em class="italic text-nk-yellowD">Smile.</em><br>
+       Always.
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-[15px] font-light text-nk-gray50 leading-[1.7] max-w-[380px] mb-12">
+      Nok Air connects Thailand — from Bangkok to enchanted domestic destination — at fares that make sense.
+    </p>
+
+    <!-- BOOKING WIDGET -->
+    <div>
+      <!-- Tabs -->
+      <div class="flex gap-1 mb-0.5">
+        <button class="w-tab active px-5 py-[9px] font-body text-[13px] font-medium rounded-t-lg border-none cursor-pointer transition-all duration-150 text-nk-black bg-nk-white">
+          Book Flight
+        </button>
+        <button class="w-tab px-5 py-[9px] font-body text-[13px] font-medium rounded-t-lg border-none cursor-pointer transition-all duration-150 text-nk-gray50 bg-transparent hover:text-nk-gray70 hover:bg-nk-gray07">
+          Manage Booking
+        </button>
+        <button class="w-tab px-5 py-[9px] font-body text-[13px] font-medium rounded-t-lg border-none cursor-pointer transition-all duration-150 text-nk-gray50 bg-transparent hover:text-nk-gray70 hover:bg-nk-gray07">
+          Check-in
+        </button>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-nk-white border border-nk-gray15 rounded-tr-xl rounded-b-xl p-6 shadow-widget">
+
+        <!-- Trip type pills -->
+        <div class="flex gap-1.5 mb-5">
+          <button class="trip-btn active px-3.5 py-1.5 rounded-full border text-[12px] font-medium font-body cursor-pointer transition-all duration-150">Round trip</button>
+          <button class="trip-btn px-3.5 py-1.5 rounded-full border border-nk-gray15 bg-transparent text-nk-gray50 text-[12px] font-medium font-body cursor-pointer transition-all duration-150 hover:border-nk-gray50 hover:text-nk-black">One way</button>
+          <button class="trip-btn px-3.5 py-1.5 rounded-full border border-nk-gray15 bg-transparent text-nk-gray50 text-[12px] font-medium font-body cursor-pointer transition-all duration-150 hover:border-nk-gray50 hover:text-nk-black">Multi-city</button>
+        </div>
+
+        <!-- Main route row: From | Swap | To | Depart | Return -->
+        <div class="grid border border-nk-gray15 rounded-[10px] overflow-hidden mb-4" style="grid-template-columns:1fr 24px 1fr 1.1fr 1.1fr">
+
+          <div class="p-[14px_18px] cursor-pointer border-r border-nk-gray15 transition-colors duration-150 hover:bg-nk-gray07">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">From</div>
+            <div class="text-[16px] font-semibold text-nk-black whitespace-nowrap overflow-hidden text-ellipsis">Bangkok</div>
+            <div class="text-[11px] text-nk-gray50 mt-0.5 whitespace-nowrap">Don Mueang · DMK</div>
+          </div>
+
+          <!-- Swap -->
+          <div id="swapBtn" class="flex items-center justify-center bg-nk-gray07 border-r border-nk-gray15 cursor-pointer transition-colors duration-150 hover:bg-nk-gray15 group">
+            <span class="swap-icon text-[13px] text-nk-gray50 transition-all duration-300 group-hover:text-nk-black" style="width:18px;height:18px;display:flex;align-items:center;justify-content:center">⇄</span>
+          </div>
+
+          <div class="p-[14px_18px] cursor-pointer border-r border-nk-gray15 transition-colors duration-150 hover:bg-nk-gray07">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">To</div>
+            <div class="text-[16px] font-semibold text-nk-gray30 whitespace-nowrap overflow-hidden text-ellipsis">Where to?</div>
+            <div class="text-[11px] text-nk-gray50 mt-0.5 whitespace-nowrap">Select destination</div>
+          </div>
+
+          <div class="p-[14px_18px] cursor-pointer border-r border-nk-gray15 transition-colors duration-150 hover:bg-nk-gray07">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">Depart</div>
+            <div class="text-[16px] font-semibold text-nk-black whitespace-nowrap">28 Feb</div>
+            <div class="text-[11px] text-nk-gray50 mt-0.5 whitespace-nowrap">Friday, 2026</div>
+          </div>
+
+          <div class="p-[14px_18px] cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">Return</div>
+            <div class="text-[16px] font-semibold text-nk-black whitespace-nowrap">7 Mar</div>
+            <div class="text-[11px] text-nk-gray50 mt-0.5 whitespace-nowrap">Saturday, 2026</div>
+          </div>
+        </div>
+
+        <!-- Secondary row -->
+        <div class="grid border border-nk-gray15 rounded-[10px] overflow-hidden mb-5" style="grid-template-columns:1fr 1fr 2fr">
+          <div class="p-[14px_18px] cursor-pointer border-r border-nk-gray15 transition-colors duration-150 hover:bg-nk-gray07">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">Passengers</div>
+            <div class="text-[16px] font-semibold text-nk-black">1 Adult</div>
+            <div class="text-[11px] text-nk-gray50 mt-0.5">Economy class</div>
+          </div>
+          <div class="p-[14px_18px] cursor-pointer border-r border-nk-gray15 transition-colors duration-150 hover:bg-nk-gray07">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">Cabin Class</div>
+            <div class="text-[16px] font-semibold text-nk-black">Economy</div>
+            <div class="text-[11px] text-nk-gray50 mt-0.5">Standard fare</div>
+          </div>
+          <div class="p-[14px_18px] cursor-pointer bg-nk-gray07 transition-colors duration-150 hover:bg-nk-gray15">
+            <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-gray50 mb-[5px]">Promo Code</div>
+            <div class="text-[14px] font-normal text-nk-gray30">Enter code (optional)</div>
+            <div class="text-[11px] text-transparent mt-0.5">·</div>
+          </div>
+        </div>
+
+        <!-- Widget footer -->
+        <div class="flex items-center justify-between">
+
+          <!-- Miles toggle -->
+          <label id="milesToggle" class="flex items-center gap-2 text-[12.5px] font-medium text-nk-gray50 cursor-pointer select-none transition-colors duration-150 hover:text-nk-black">
+            <div class="toggle-sw w-[34px] h-[18px] bg-nk-gray30 rounded-full relative flex-shrink-0 transition-colors duration-200"></div>
+            Use Nok point
+          </label>
+
+          <!-- Yellow CTA -->
+          <button class="flex items-center gap-2.5 px-7 py-[13px] bg-nk-yellow border-none rounded-[10px] font-body text-[14px] font-semibold text-nk-black cursor-pointer tracking-[.01em] transition-all duration-150 hover:bg-nk-black hover:text-nk-white hover:-translate-y-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+            </svg>
+            Search Flights
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Dark panel -->
+  <div class="hero-right-panel bg-nk-black relative overflow-hidden flex items-center justify-center">
+
+    <!-- Floating pill -->
+    <div class="absolute top-12 left-12 flex items-center gap-2.5 rounded-full px-5 py-2.5 backdrop-blur-sm border border-white/10 animate-fade-up-pill" style="background:rgba(255,255,255,.06)">
+      <div class="w-[7px] h-[7px] rounded-full bg-nk-yellow flex-shrink-0"></div>
+      <span class="text-[12px] font-medium tracking-[.04em]" style="color:rgba(255,255,255,.7)">15 Active Routes Across Thailand</span>
+    </div>
+
+    <!-- Plane SVG -->
+    <div class="relative z-10 animate-float-plane">
+      <img src="./img/banner1.jpg" alt="Plane" class="lg:w-full h-full xl:w-[1250px] xl:h-[650px] object-contain " />
+    </div>
+
+    <!-- Stats -->
+    <div class="absolute bottom-12 left-12 flex gap-8">
+      <div class="animate-fade-up-stat1">
+        <div class="font-display text-[28px] text-nk-white leading-none mb-1">15 destinations</div>
+        <div class="text-[11px] font-medium tracking-[.08em] uppercase" style="color:rgba(255,255,255,.35)">Thai Routes</div>
+      </div>
+      <div class="animate-fade-up-stat2">
+        <div class="font-display text-[28px] text-nk-white leading-none mb-1">฿855</div>
+        <div class="text-[11px] font-medium tracking-[.08em] uppercase" style="color:rgba(255,255,255,.35)">Lowest Fare</div>
+      </div>
+      <div class="animate-fade-up-stat3">
+        <div class="font-display text-[28px] text-nk-white leading-none mb-1">2004</div>
+        <div class="text-[11px] font-medium tracking-[.08em] uppercase" style="color:rgba(255,255,255,.35)">Est. Bangkok</div>
+      </div>
+    </div>
+
+    <!-- Bird silhouette deco -->
+    <div class="absolute -right-10 -bottom-10 opacity-[.06] pointer-events-none">
+      <svg width="500" height="500" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="95" stroke="white" stroke-width="1" opacity=".15"/>
+        <ellipse cx="100" cy="125" rx="55" ry="45" fill="white" opacity=".04"/>
+        <circle cx="78" cy="82" r="14" fill="white" opacity=".04"/>
+        <circle cx="122" cy="82" r="14" fill="white" opacity=".04"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     MARQUEE STRIP
+══════════════════════════════════════════════════════ -->
+<div class="w-full border-t border-b border-nk-gray15 overflow-hidden py-3.5 bg-nk-white">
+  <div class="flex animate-marquee whitespace-nowrap">
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Bangkok</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Phuket</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Chiang Mai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Hat Yai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Krabi</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Udon Thani</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Koh Samui</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Chiang Rai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Mumbai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Nan</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Surat Thani</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <!-- duplicate for seamless loop -->
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Bangkok</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Phuket</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Chiang Mai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Hat Yai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Krabi</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Udon Thani</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Koh Samui</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Chiang Rai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Nanjing</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Mumbai</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Nan</span><span class="text-nk-yellowD text-base px-0">·</span>
+    <span class="text-[12px] font-medium tracking-[.12em] uppercase text-nk-gray50 px-7">Surat Thani</span><span class="text-nk-yellowD text-base px-0">·</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     DESTINATIONS
+══════════════════════════════════════════════════════ -->
+<section class="py-24 px-12 bg-nk-white reveal">
+
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <div class="s-label text-[11px] font-semibold tracking-[.14em] uppercase text-nk-gray50 mb-3 flex items-center gap-2.5">Explore</div>
+      <h2 class="font-display font-normal text-nk-black tracking-[-0.01em] leading-[1.1]" style="font-size:clamp(32px,3vw,46px)">Where will you go <em class="italic text-nk-yellowD">next?</em></h2>
+    </div>
+    <a href="#" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-nk-gray50 no-underline border-b border-nk-gray30 pb-px transition-all duration-150 hover:text-nk-black hover:border-nk-black">All destinations →</a>
+  </div>
+
+  <div class="grid gap-3" style="grid-template-columns:repeat(12,1fr);grid-template-rows:260px 260px">
+
+    <!-- Phuket — large (5col × 2row) -->
+    <!-- <div class="dest-card col-span-5 row-span-2 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <div class="absolute inset-0 bg-dest-phuket transition-transform duration-500 group-hover:scale-[1.04]"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[110px] opacity-[.12] -rotate-[10deg] transition-all duration-500 group-hover:opacity-20 group-hover:scale-105">🏖️</span></div>
+      <div class="absolute top-4 left-4 z-[3] bg-nk-yellow text-nk-black text-[10px] font-bold tracking-[.08em] uppercase px-2.5 py-1 rounded">Best Value</div>
+      <div class="absolute bottom-0 left-0 right-0 p-7 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Southern Thailand</div>
+        <div class="font-display text-[36px] text-nk-white leading-none mb-4">Phuket</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[26px] font-semibold text-nk-yellowL leading-[1.1]">฿929</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div> -->
+
+
+<div class="dest-card col-span-5 row-span-2 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card" onclick="window.location.href='./Sub-page/route-phuket.html'">
+      <img src="./img/phuket.webp" alt="Phuket" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+      <div class="absolute top-4 left-4 z-[3] bg-nk-yellow text-nk-black text-[10px] font-bold tracking-[.08em] uppercase px-2.5 py-1 rounded">Best Value</div>
+      <div class="absolute bottom-0 left-0 right-0 p-7 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Southern Thailand</div>
+        <div class="font-display text-[36px] text-nk-white leading-none mb-4">Phuket</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[26px] font-semibold text-nk-yellowL leading-[1.1]">฿929</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div>
+
+
+    
+
+    <!-- Chiang Mai — md (4col) -->
+    <!-- <div class="dest-card col-span-4 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <div class="absolute inset-0 bg-dest-chiangmai transition-transform duration-500 group-hover:scale-[1.04]"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[72px] opacity-[.12] -rotate-[10deg]">🏔️</span></div>
+      <div class="absolute top-4 left-4 z-[3] bg-nk-yellow text-nk-black text-[10px] font-bold tracking-[.08em] uppercase px-2.5 py-1 rounded">Popular</div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Northern Thailand</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Chiang Mai</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿855</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="dest-card col-span-4 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card ">
+      <img src="./img/CNX.jpg" alt="Chiang Mai" class="absolute inset-0 w-full h-full object-cover  transition-transform duration-500 group-hover:scale-[1.04]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[72px] opacity-[.12] -rotate-[10deg]">🏔️</span></div>
+      <div class="absolute top-4 left-4 z-[3] bg-nk-yellow text-nk-black text-[10px] font-bold tracking-[.08em] uppercase px-2.5 py-1 rounded">Popular</div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Northern Thailand</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Chiang Mai</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿855</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hat Yai — sm (3col) -->
+
+     <!-- <div class="dest-card col-span-3 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <div class="absolute inset-0 bg-dest-hatyai transition-transform duration-500 group-hover:scale-[1.04]"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[72px] opacity-[.12] -rotate-[10deg]">🌅</span></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Deep South</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Hat Yai</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿949</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div> -->
+
+
+    <div class="dest-card col-span-3 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <img src="./img/HatYai.webp" alt="Hat Yai" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" style="filter: blur(1px);" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Deep South</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Hat Yai</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿949</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Krabi — sm (3col) -->
+    <div class="dest-card col-span-3 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <img src="./img/KBV.jpg" alt="Krabi" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[72px] opacity-[.12] -rotate-[10deg]">🏝️</span></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Andaman Coast</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Krabi</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿855</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Udon Thani — md (4col) -->
+    <div class="dest-card col-span-4 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <img src="./img/Udon.jpg" alt="Udon Thani" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[72px] opacity-[.12] -rotate-[10deg]">🌸</span></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">Northeast</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Udon Thani</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿855</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nanjing — sm (3col) -->
+    <div class="dest-card col-span-3 relative overflow-hidden rounded-xl cursor-pointer group transition-transform duration-500 hover:-translate-y-1.5 hover:shadow-card">
+      <div class="absolute inset-0 bg-dest-nanjing transition-transform duration-500 group-hover:scale-[1.04]"></div>
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-[1]"><span class="text-[72px] opacity-[.12] -rotate-[10deg]">🏮</span></div>
+      <div class="absolute top-4 left-4 z-[3] bg-nk-black text-nk-white text-[10px] font-bold tracking-[.08em] uppercase px-2.5 py-1 rounded">International</div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-[2]">
+        <div class="text-[10px] font-semibold tracking-[.1em] uppercase text-nk-yellowL opacity-80 mb-1">China</div>
+        <div class="font-display text-[22px] text-nk-white leading-none mb-3">Nanjing</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[12px]" style="color:rgba(255,255,255,.55)">From<strong class="block font-body text-[18px] font-semibold text-nk-yellowL leading-[1.1]">฿3,490</strong></div>
+          <button class="w-9 h-9 rounded-full border border-white/20 text-white text-[15px] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-nk-yellow hover:text-nk-black hover:translate-x-1" style="background:rgba(255,255,255,.12)">→</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PROMOTIONS
+══════════════════════════════════════════════════════ -->
+<section id="promotionSection" class=" py-[72px] px-12 bg-nk-gray07 reveal">
+
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <div class="s-label text-[11px] font-semibold tracking-[.14em] uppercase text-nk-gray50 mb-3 flex items-center gap-2.5">Deals</div>
+      <h2 class="font-display font-normal text-nk-black tracking-[-0.01em] leading-[1.1]" style="font-size:clamp(32px,3vw,46px)">Special <em class="italic text-nk-yellowD">offers</em></h2>
+    </div>
+    <a href="#" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-nk-gray50 no-underline border-b border-nk-gray30 pb-px transition-all duration-150 hover:text-nk-black hover:border-nk-black">All promotions →</a>
+  </div>
+
+  <div class="grid grid-cols-3 gap-4">
+
+    <!-- Summer Sale -->
+    <div class="bg-nk-white border border-nk-gray15 rounded-xl overflow-hidden cursor-pointer transition-all duration-[250ms] hover:-translate-y-[5px] hover:shadow-card">
+      <div class="h-40 relative overflow-hidden flex items-center justify-center">
+        <img src="./img/summer.jpg" alt="Summer Sale" class="w-full h-full object-contain transition-transform duration-300 hover:scale-105" />
+        <div class="absolute top-4 left-4 bg-nk-yellow text-nk-black text-[10px] font-bold tracking-[.08em] uppercase px-3 py-[5px] rounded">Summer Sale</div>
+      </div>
+      <div class="p-[22px]">
+        <div class="text-[11px] text-nk-gray50 font-medium mb-[7px]">Book now · Travel Apr – Jun 2026</div>
+        <div class="font-display text-[20px] text-nk-black leading-[1.2] mb-2">Summer Fares from ฿855</div>
+        <div class="text-[13px] text-nk-gray50 leading-[1.6] mb-[18px]">Fly Thailand's favourite routes this summer at our lowest fares. No code needed.</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[11px] text-nk-gray50">From<strong class="block font-body text-[22px] font-bold text-nk-black leading-none">฿855</strong></div>
+          <button class="px-[18px] py-[9px] rounded-lg bg-nk-yellow border-nk-yellow border font-body text-[12.5px] font-semibold text-nk-black cursor-pointer transition-all duration-150 hover:bg-nk-yellowD hover:border-nk-yellowD">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- university discount 48hr -->
+    <div class="bg-nk-white border border-nk-gray15 rounded-xl overflow-hidden cursor-pointer transition-all duration-[250ms] hover:-translate-y-[5px] hover:shadow-card">
+      <div class="h-40 relative overflow-hidden flex items-center justify-center">
+        <img src="./img/student.webp" alt="Flash 48hr" class="w-full h-full object-contain transition-transform duration-300 hover:scale-105" />
+        <div class="absolute top-4 left-4 bg-nk-yellow  text-nk-black  text-[10px] font-bold tracking-[.08em] uppercase px-3 py-[5px] rounded">⚡🧑‍🎓 University / Highschool</div>
+        
+      </div>
+      <div class="p-[22px]">
+        <div class="text-[11px] text-nk-gray50 font-medium mb-[7px]">Ends Feb 26 · Midnight</div>
+        <div class="font-display text-[20px] text-nk-black leading-[1.2] mb-2">Student dsicount for ฿200</div>
+        <div class="text-[13px] text-nk-gray50 leading-[1.6] mb-[18px]">Ultra-discount fares for student only. Limited seats available — move fast.</div>
+        <div class="flex items-center justify-between" >
+          <div class="text-[11px] text-nk-gray50">From<strong class="block font-body text-[22px] font-bold text-nk-black leading-none">All fare class</strong></div>
+          <button class="px-[18px] py-[9px] rounded-lg border bg-nk-yellow font-body text-[12.5px] font-semibold text-nk-black cursor-pointer transition-all duration-150 hover:bg-nk-gray90 hover:text-nk-white" onclick="window.location.href='./Sub-page/student-verify.html'" >Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fan Club -->
+    <div class="bg-nk-white border border-nk-gray15 rounded-xl overflow-hidden cursor-pointer transition-all duration-[250ms] hover:-translate-y-[5px] hover:shadow-card">
+      <div class="h-40 relative overflow-hidden flex items-center justify-center">
+        <img src="./img/corporate.jpg" alt="Fan Club" class="w-full h-full object-contain transition-transform duration-300 hover:scale-105" />
+        <div class="absolute top-4 left-4 bg-nk-yellow text-black text-[10px] font-bold tracking-[.08em] uppercase px-3 py-[5px] rounded">Corporate partner</div>
+        
+      </div>
+      <div class="p-[22px]">
+        <div class="text-[11px] text-nk-gray50 font-medium mb-[7px]">Members Only · Ongoing</div>
+        <div class="font-display text-[20px] text-nk-black leading-[1.2] mb-2">Corporate partners discount for ฿200 <br> <p class="text-nk-yellow">Every Flight</p> </div>
+        <div class="text-[13px] text-nk-gray50 leading-[1.6] mb-[18px]">Join Nok Air Corporate Partner Program and enjoy exclusive discounts on all flights.</div>
+        <div class="flex items-center justify-between">
+          <div class="text-[11px] text-nk-gray50">Save<strong class="block font-body text-[22px] font-bold text-nk-black leading-none">฿200</strong></div>
+          <button class="px-[18px] py-[9px] rounded-lg border border-nk-black bg-transparent font-body text-[12.5px] font-semibold text-nk-black cursor-pointer transition-all duration-150 hover:bg-nk-black hover:text-nk-white">Join Free</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FARES TABLE
+══════════════════════════════════════════════════════ -->
+<section class="py-24 px-12 bg-nk-white reveal">
+
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <div class="s-label text-[11px] font-semibold tracking-[.14em] uppercase text-nk-gray50 mb-3 flex items-center gap-2.5">Routes</div>
+      <h2 class="font-display font-normal text-nk-black tracking-[-0.01em] leading-[1.1]" style="font-size:clamp(32px,3vw,46px)">Popular <em class="italic text-nk-yellowD">fares</em></h2>
+    </div>
+    <a href="#" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-nk-gray50 no-underline border-b border-nk-gray30 pb-px transition-all duration-150 hover:text-nk-black hover:border-nk-black">Low fare calendar →</a>
+  </div>
+
+  <div class="grid grid-cols-3 bg-nk-gray15 border border-nk-gray15 rounded-xl overflow-hidden" style="gap:1px">
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Phuket</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 20 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿929</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Chiang Mai</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 10 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿855</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Hat Yai</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 30 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿949</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Krabi</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 25 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿855</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Udon Thani</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 05 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿855</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Ubon Ratchathani</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 15 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿855</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Chiang Rai</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 15 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿855</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Surat Thani</div><div class="text-[11px] text-nk-gray50 mt-0.5">Direct · 1 hr 20 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿855</div></div>
+    </div>
+    <div class="flex items-center justify-between p-[18px_22px] bg-nk-white cursor-pointer transition-colors duration-150 hover:bg-nk-gray07">
+      <div><div class="text-[14px] font-semibold text-nk-black flex items-center gap-2">Bangkok <span class="text-nk-yellowD text-[12px]">→</span> Nanjing</div><div class="text-[11px] text-nk-gray50 mt-0.5">International · 4 hr 40 min</div></div>
+      <div class="text-right"><div class="text-[10px] text-nk-gray50">From</div><div class="text-[18px] font-bold text-nk-black">฿3,490</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FAN CLUB
+══════════════════════════════════════════════════════ -->
+<section class="fc-section bg-nk-black py-24 px-12 grid grid-cols-2 gap-20 items-center relative overflow-hidden reveal">
+
+  <!-- Left -->
+  <div class="relative z-10">
+    <div class="s-label text-[11px] font-semibold tracking-[.14em] uppercase text-nk-yellow mb-3 flex items-center gap-2.5" style="--tw-s-label-color:#e8c84a">Loyalty</div>
+    <h2 class="font-display font-normal text-nk-white tracking-[-0.01em] leading-[1.1] mb-[22px]" style="font-size:clamp(32px,3vw,46px)">Nok Fan <em class="italic text-nk-yellowL">Club</em></h2>
+    <p class="text-[14.5px] font-light leading-[1.75] mb-9 max-w-[420px]" style="color:rgba(255,255,255,.5)">Earn miles every time you fly. Redeem for free flights, upgrades, and exclusive partner perks. Free to join — start earning from your very first flight.</p>
+    <div class="flex flex-col gap-4 mb-10">
+      <div class="flex items-center gap-3.5 text-[13.5px]" style="color:rgba(255,255,255,.65)"><div class="w-1.5 h-1.5 rounded-full bg-nk-yellow flex-shrink-0"></div>Earn miles on every Nok Air booking, even sale fares</div>
+      <div class="flex items-center gap-3.5 text-[13.5px]" style="color:rgba(255,255,255,.65)"><div class="w-1.5 h-1.5 rounded-full bg-nk-yellow flex-shrink-0"></div>Exclusive member-only flash deals and promotions</div>
+      <div class="flex items-center gap-3.5 text-[13.5px]" style="color:rgba(255,255,255,.65)"><div class="w-1.5 h-1.5 rounded-full bg-nk-yellow flex-shrink-0"></div>Miles with hotel, car rental, and dining partners</div>
+      <div class="flex items-center gap-3.5 text-[13.5px]" style="color:rgba(255,255,255,.65)"><div class="w-1.5 h-1.5 rounded-full bg-nk-yellow flex-shrink-0"></div>Priority check-in for Silver and Gold members</div>
+    </div>
+    <button class="inline-flex items-center gap-2.5 px-[30px] py-3.5 bg-nk-yellow border-none rounded-[10px] font-body text-[14px] font-semibold text-nk-black cursor-pointer transition-all duration-150 hover:bg-nk-yellowD hover:-translate-y-0.5">
+      Join free — it takes 60 seconds
+    </button>
+  </div>
+
+  <!-- Right: Membership card + tiers -->
+  <div class="relative z-10 flex flex-col gap-4">
+    <!-- Card -->
+    <div class="member-card-deco bg-member-card rounded-[20px] p-9 relative overflow-hidden shadow-member mb-4">
+      <div class="flex items-center gap-2 text-[11px] font-bold tracking-[.12em] uppercase mb-8" style="color:rgba(0,0,0,.4)">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="rgba(0,0,0,.15)"/><ellipse cx="32" cy="40" rx="14" ry="11" fill="rgba(0,0,0,.2)"/><circle cx="24" cy="28" r="4" fill="rgba(0,0,0,.2)"/><circle cx="40" cy="28" r="4" fill="rgba(0,0,0,.2)"/></svg>
+        Nok Fan Club
+      </div>
+      <div class="font-display text-[26px] text-nk-black mb-8 relative z-10">Nok Member</div>
+      <div class="flex justify-between items-end relative z-10">
+        <div>
+          <div class="font-display text-[40px] text-nk-black leading-none">12,450</div>
+          <div class="text-[11px] font-semibold mt-1" style="color:rgba(0,0,0,.4)">Available point</div>
+        </div>
+        <div class="text-right text-[11px] font-bold tracking-[.08em] uppercase" style="color:rgba(0,0,0,.4)">
+          Blue Member<br><span class="text-[10px] normal-case tracking-normal" style="color:rgba(0,0,0,.25)">Est. 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier pills -->
+    <div class="flex gap-2">
+      <div class="flex-1 p-[14px_16px] rounded-[10px] border text-center cursor-pointer transition-all duration-200 hover:border-[rgba(232,200,74,.25)]" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="text-[20px] mb-1.5">🐣</div>
+        <div class="text-[12px] font-semibold text-nk-white mb-0.5">Blue</div>
+        <div class="text-[10px]" style="color:rgba(255,255,255,.3)">Starter</div>
+      </div>
+      <div class="flex-1 p-[14px_16px] rounded-[10px] border text-center cursor-pointer transition-all duration-200 hover:border-[rgba(232,200,74,.25)]" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="text-[20px] mb-1.5">🦅</div>
+        <div class="text-[12px] font-semibold text-nk-white mb-0.5">Silver</div>
+        <div class="text-[10px]" style="color:rgba(255,255,255,.3)">20,000 mi</div>
+      </div>
+      <div class="flex-1 p-[14px_16px] rounded-[10px] border text-center cursor-pointer transition-all duration-200 hover:border-[rgba(232,200,74,.25)]" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="text-[20px] mb-1.5">👑</div>
+        <div class="text-[12px] font-semibold text-nk-white mb-0.5">Gold</div>
+        <div class="text-[10px]" style="color:rgba(255,255,255,.3)">50,000 mi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     APP BANNER
+══════════════════════════════════════════════════════ -->
+<section class="app-section-deco bg-nk-yellow py-20 px-12 grid items-center relative overflow-hidden reveal" style="grid-template-columns:1fr auto;gap:60px">
+
+  <div>
+    <div class="s-label text-[11px] font-semibold tracking-[.14em] uppercase mb-3 flex items-center gap-2.5" style="color:rgba(0,0,0,.35)">Mobile App</div>
+    <h2 class="font-display font-normal text-nk-black leading-[1.1] tracking-[-0.01em] mb-3" style="font-size:clamp(28px,3vw,42px)">Book, check-in, track —<br>all in your pocket.</h2>
+    <p class="text-[14px] font-light leading-[1.7] mb-7 max-w-[460px]" style="color:rgba(0,0,0,.5)">The Nok Air app makes travel effortless. Instant booking, digital boarding passes, live flight tracking, and exclusive app-only fares.</p>
+    <div class="flex flex-wrap mb-[30px]" style="gap:10px 24px">
+      <span class="app-feat text-[13px] font-medium text-nk-black flex items-center gap-[7px]">Book in seconds</span>
+      <span class="app-feat text-[13px] font-medium text-nk-black flex items-center gap-[7px]">Digital boarding pass</span>
+      <span class="app-feat text-[13px] font-medium text-nk-black flex items-center gap-[7px]">Live flight status</span>
+      <span class="app-feat text-[13px] font-medium text-nk-black flex items-center gap-[7px]">Exclusive app fares</span>
+      <span class="app-feat text-[13px] font-medium text-nk-black flex items-center gap-[7px]">Nok Miles tracker</span>
+    </div>
+    <div class="flex gap-2.5">
+      <button class="flex items-center gap-2 px-[22px] py-[11px] bg-nk-black border-none rounded-lg font-body text-[13px] font-medium text-nk-white cursor-pointer transition-all duration-150 hover:bg-nk-gray90 hover:-translate-y-px">🍎 &nbsp;App Store</button>
+      <button class="flex items-center gap-2 px-[22px] py-[11px] bg-nk-black border-none rounded-lg font-body text-[13px] font-medium text-nk-white cursor-pointer transition-all duration-150 hover:bg-nk-gray90 hover:-translate-y-px">🤖 &nbsp;Google Play</button>
+    </div>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="w-[200px] flex-shrink-0">
+    <div class="w-[200px] h-[380px] bg-nk-black rounded-[36px] border-[7px] border-nk-gray90 overflow-hidden shadow-phone">
+      <div class="h-full flex flex-col" style="background:#0f0f0f">
+        <div class="bg-nk-black px-4 py-3 border-b flex items-center justify-between" style="border-color:rgba(255,255,255,.06)">
+          <div class="flex items-center gap-1.5 font-body text-[13px] font-semibold text-nk-white">
+            <div class="w-[7px] h-[7px] rounded-full bg-nk-yellow"></div> Nok Air
+          </div>
+          <div class="text-[14px]" style="color:rgba(255,255,255,.4)">☰</div>
+        </div>
+        <div class="flex-1 p-3.5 flex flex-col gap-2.5 overflow-hidden">
+          <div class="rounded-xl p-4" style="background:linear-gradient(135deg,#2a1a40,#5040a0)">
+            <div class="text-[9px] font-semibold tracking-[.1em] uppercase" style="color:rgba(255,255,255,.5)">Today's Deal</div>
+            <div class="font-display text-[22px] text-nk-yellowL leading-none">฿699</div>
+            <div class="text-[10px] mt-1" style="color:rgba(255,255,255,.5)">Bangkok → Phuket · Direct</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-[10px] p-3 border" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)">
+              <div class="text-[18px] mb-1">🏔️</div>
+              <div class="text-[10px] font-semibold text-nk-white">Chiang Mai</div>
+              <div class="text-[12px] font-bold text-nk-yellowL mt-0.5">฿855</div>
+            </div>
+            <div class="rounded-[10px] p-3 border" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)">
+              <div class="text-[18px] mb-1">🏝️</div>
+              <div class="text-[10px] font-semibold text-nk-white">Krabi</div>
+              <div class="text-[12px] font-bold text-nk-yellowL mt-0.5">฿855</div>
+            </div>
+          </div>
+          <div class="rounded-[10px] px-3 py-3 flex items-center gap-2.5 border" style="background:rgba(232,200,74,.08);border-color:rgba(232,200,74,.15)">
+            <div class="text-[20px]">🐦</div>
+            <div>
+              <div class="text-[10px]" style="color:rgba(255,255,255,.4)">Your Miles</div>
+              <div class="text-[14px] font-bold text-nk-yellowL">12,450 pts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer class="bg-nk-black pt-[72px] pb-9 px-12 border-t" style="border-color:rgba(255,255,255,.05)">
+
+  <div class="grid gap-[60px] pb-14 border-b mb-9" style="grid-template-columns:1.6fr 1fr 1fr 1fr;border-color:rgba(255,255,255,.06)">
+
+    <div>
+      <div class="font-body font-semibold text-[18px] text-nk-white tracking-[.04em] mb-1">NOK <span class="text-nk-yellow">AIR</span></div>
+      <div class="text-[12px] italic mb-[22px]" style="color:rgba(255,255,255,.25)">Smiling Across Asia</div>
+      <div class="flex gap-2">
+        <a href="#" class="w-[34px] h-[34px] rounded-lg border flex items-center justify-center text-[14px] no-underline transition-all duration-150 hover:bg-nk-yellow hover:border-nk-yellow hover:text-nk-black" style="background:transparent;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)">f</a>
+        <a href="#" class="w-[34px] h-[34px] rounded-lg border flex items-center justify-center text-[14px] no-underline transition-all duration-150 hover:bg-nk-yellow hover:border-nk-yellow hover:text-nk-black" style="background:transparent;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)">in</a>
+        <a href="#" class="w-[34px] h-[34px] rounded-lg border flex items-center justify-center text-[14px] no-underline transition-all duration-150 hover:bg-nk-yellow hover:border-nk-yellow hover:text-nk-black" style="background:transparent;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)">ig</a>
+        <a href="#" class="w-[34px] h-[34px] rounded-lg border flex items-center justify-center text-[14px] no-underline transition-all duration-150 hover:bg-nk-yellow hover:border-nk-yellow hover:text-nk-black" style="background:transparent;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)">yt</a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="text-[11px] font-bold tracking-[.12em] uppercase mb-[18px]" style="color:rgba(255,255,255,.3)">Booking</h4>
+      <ul class="list-none flex flex-col gap-[11px]">
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Book a Flight</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Manage Booking</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Web Check-in</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Flight Status</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Seat Selection</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-[11px] font-bold tracking-[.12em] uppercase mb-[18px]" style="color:rgba(255,255,255,.3)">Travel Info</h4>
+      <ul class="list-none flex flex-col gap-[11px]">
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Baggage Policy</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Travel Insurance</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Destinations</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Fly + Ferry</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Special Needs</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-[11px] font-bold tracking-[.12em] uppercase mb-[18px]" style="color:rgba(255,255,255,.3)">Company</h4>
+      <ul class="list-none flex flex-col gap-[11px]">
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">About Nok Air</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Nok Fan Club</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Corporate Travel</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Careers</a></li>
+        <li><a href="#" class="text-[13px] no-underline transition-colors duration-150 hover:text-nk-white" style="color:rgba(255,255,255,.45)">Press &amp; Media</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center flex-wrap gap-3">
+    <p class="text-[12px]" style="color:rgba(255,255,255,.2)">© 2026 <span style="color:rgba(255,255,255,.4)">Nok Airlines Public Company Limited</span>. All rights reserved.</p>
+    <div class="flex gap-5">
+      <a href="#" class="text-[12px] no-underline transition-colors duration-150 hover:text-[rgba(255,255,255,.6)]" style="color:rgba(255,255,255,.2)">Privacy</a>
+      <a href="#" class="text-[12px] no-underline transition-colors duration-150 hover:text-[rgba(255,255,255,.6)]" style="color:rgba(255,255,255,.2)">Terms</a>
+      <a href="#" class="text-[12px] no-underline transition-colors duration-150 hover:text-[rgba(255,255,255,.6)]" style="color:rgba(255,255,255,.2)">Cookies</a>
+      <a href="#" class="text-[12px] no-underline transition-colors duration-150 hover:text-[rgba(255,255,255,.6)]" style="color:rgba(255,255,255,.2)">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
